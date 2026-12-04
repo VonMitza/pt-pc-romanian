@@ -1,14 +1,26 @@
+diff --git a/NOTICE b/NOTICE
+index 82d27eb..0f4845b 100644
+--- a/NOTICE
++++ b/NOTICE
+@@ -7,3 +7,7 @@ DirectX Agility SDKs. Releases up to and including 1.1.1 were published under th
+ 
+ P.T. and all of its content belong to Konami; none of it is in this repository. The third-party code under
+ third_party/ and the libraries fetched at build time keep their own licenses.
++
++Modified version: Romanian translation (limba română) added by VonMitza, December 2026: src/engine/core/romanian_text.h,
++the Coffee with Lisa text in src/game/lisa_date/lisa_date_romanian.h, Romanian as subtitle and menu language 14, and its
++hand font choice. Changed from the original P.T. PC Port 1.1.2; source at https://github.com/VonMitza/pt-pc-romanian.
 diff --git a/assets/fonts/README.md b/assets/fonts/README.md
-index b23da0f..5ec89b3 100644
+index b0fe57a..d7a8c4b 100644
 --- a/assets/fonts/README.md
 +++ b/assets/fonts/README.md
 @@ -1,6 +1,6 @@
  # Bundled UI fonts
  
--Google Noto fonts, SIL Open Font License 1.1. Private process registration only; no Windows font installation. Used for added Turkish, Simplified Chinese, Arabic, Russian, Ukrainian, Czech and Polish menus/subtitles. Original game fonts remain for original languages. Arabic uses Noto Kufi Arabic in the menus and Noto Naskh Arabic in the subtitles. The build copies the OFL notices to `licenses/` as well.
-+Google Noto fonts, SIL Open Font License 1.1. Private process registration only; no Windows font installation. Used for added Turkish, Simplified Chinese, Arabic, Russian, Ukrainian, Czech, Polish and Romanian menus/subtitles. Original game fonts remain for original languages. Arabic uses Noto Kufi Arabic in the menus and Noto Naskh Arabic in the subtitles. The build copies the OFL notices to `licenses/` as well.
+-Google Noto fonts, SIL Open Font License 1.1. Private process registration only; no Windows font installation. Used for added Turkish, Simplified Chinese, Arabic, Russian, Ukrainian, Czech and Polish menus/subtitles. Original game fonts remain for original languages. Arabic uses Noto Kufi Arabic in the menus and Noto Naskh Arabic in the subtitles.
++Google Noto fonts, SIL Open Font License 1.1. Private process registration only; no Windows font installation. Used for added Turkish, Simplified Chinese, Arabic, Russian, Ukrainian, Czech, Polish and Romanian menus/subtitles. Original game fonts remain for original languages. Arabic uses Noto Kufi Arabic in the menus and Noto Naskh Arabic in the subtitles.
  
- Retrieved from the official google/fonts repository (Noto Sans and Noto Sans SC on 2026-10-02, Noto Kufi Arabic and Noto Naskh Arabic on 2026-10-06). Matching OFL files are beside the fonts. SHA256 pins the files used in this build:
+ Handwriting fonts (SIL Open Font License 1.1) for the survival night's notices, in a hand like the game's subliminal strings (`text_sub*_alp`, a quick pen's print): Marck Script (Latin, Cyrillic), Yomogi (Japanese), Long Cang (Simplified Chinese), Aref Ruqaa (Arabic). The build copies the OFL notices to `licenses/` as well.
  
 diff --git a/docs/linux.md b/docs/linux.md
 index 51e5ab3..b002fdf 100644
@@ -24,10 +36,10 @@ index 51e5ab3..b002fdf 100644
  | enhanced textures | `realesrgan-ncnn-vulkan.exe` + `vcomp140.dll` | `realesrgan-ncnn-vulkan` (the project's ubuntu release, checked by SHA-256) |
  | folder picker when no game is found | `IFileOpenDialog` | none: a message box asks for `--game` |
 diff --git a/src/engine/audio/subtitles.cpp b/src/engine/audio/subtitles.cpp
-index 632a899..6172c1c 100644
+index 5797e4a..10847e5 100644
 --- a/src/engine/audio/subtitles.cpp
 +++ b/src/engine/audio/subtitles.cpp
-@@ -62,7 +62,7 @@ uint64_t SubtitleTable::MarkerKey(std::string_view label) {
+@@ -64,7 +64,7 @@ uint64_t SubtitleTable::MarkerKey(std::string_view label) {
  
  bool SubtitleTable::Load(Vfs& vfs, std::string_view language, std::span<const std::vector<uint8_t>> sab_tables, std::string* error) {
      const std::string lang = NormalizeLanguage(language);
@@ -36,16 +48,16 @@ index 632a899..6172c1c 100644
      if (source != "Eng" && !vfs.Archive().Contains(Vfs::ToArchivePath(PackagePath(source)))) {
          LogWarn("subtitles: {} missing, falling back to English", PackagePath(source));
          source = "Eng";
-@@ -83,7 +83,7 @@ bool SubtitleTable::Load(Vfs& vfs, std::string_view language, std::span<const st
-     if (!Parse(*subp, sab_tables, error)) {
-         return false;
+@@ -100,7 +100,7 @@ bool SubtitleTable::Load(Vfs& vfs, std::string_view language, std::span<const st
+             LogInfo("subtitles: {} entries of {} written to {}", entries_.size(), source, dump);
+         }
      }
 -    const int translation_language = lang == "Tur" ? 7 : lang == "Zhs" ? 8 : lang == "Ara" ? 9 : lang == "Rus" ? 10 : lang == "Ukr" ? 11 : lang == "Ces" ? 12 : lang == "Pol" ? 13 : 0;
 +    const int translation_language = lang == "Tur" ? 7 : lang == "Zhs" ? 8 : lang == "Ara" ? 9 : lang == "Rus" ? 10 : lang == "Ukr" ? 11 : lang == "Ces" ? 12 : lang == "Pol" ? 13 : lang == "Ron" ? 14 : 0;
      if (translation_language) {
          for (SubtitleEntry& entry : entries_) {
              bool found = false;
-@@ -92,7 +92,7 @@ bool SubtitleTable::Load(Vfs& vfs, std::string_view language, std::span<const st
+@@ -109,7 +109,7 @@ bool SubtitleTable::Load(Vfs& vfs, std::string_view language, std::span<const st
                      size_t i=0; for (auto text : t.lines) { auto& line=entry.lines[i++].text; line=text; std::replace(line.begin(),line.end(),'|','\n'); } found = true; break;
                  }
              };
@@ -55,10 +67,10 @@ index 632a899..6172c1c 100644
          }
      }
 diff --git a/src/engine/core/arabic_text.h b/src/engine/core/arabic_text.h
-index bbdd138..b6fd7b4 100644
+index 597ca07..fd20309 100644
 --- a/src/engine/core/arabic_text.h
 +++ b/src/engine/core/arabic_text.h
-@@ -128,6 +128,7 @@ inline constexpr Text kMenu[] = {
+@@ -132,6 +132,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","الأوكرانية"},
      {"op_sub_czech","التشيكية"},
      {"op_sub_polish","البولندية"},
@@ -67,10 +79,10 @@ index bbdd138..b6fd7b4 100644
      {"op_camera_y_axis","المحور الرأسي"},
      {"op_camera_x_axis","المحور الأفقي"},
 diff --git a/src/engine/core/chinese_text.h b/src/engine/core/chinese_text.h
-index c39f10c..2fbd7da 100644
+index 7a7a2c1..ffe96f0 100644
 --- a/src/engine/core/chinese_text.h
 +++ b/src/engine/core/chinese_text.h
-@@ -128,6 +128,7 @@ inline constexpr Text kMenu[] = {
+@@ -132,6 +132,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","乌克兰语"},
      {"op_sub_czech","捷克语"},
      {"op_sub_polish","波兰语"},
@@ -79,10 +91,10 @@ index c39f10c..2fbd7da 100644
      {"op_camera_y_axis","垂直方向"},
      {"op_camera_x_axis","水平方向"},
 diff --git a/src/engine/core/czech_text.h b/src/engine/core/czech_text.h
-index b05293a..b8db0b5 100644
+index 2a9e7d1..e1c38d7 100644
 --- a/src/engine/core/czech_text.h
 +++ b/src/engine/core/czech_text.h
-@@ -128,6 +128,7 @@ inline constexpr Text kMenu[] = {
+@@ -132,6 +132,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ukrajinština"},
      {"op_sub_czech","Čeština"},
      {"op_sub_polish","Polština"},
@@ -91,10 +103,10 @@ index b05293a..b8db0b5 100644
      {"op_camera_y_axis","Svislá osa"},
      {"op_camera_x_axis","Vodorovná osa"},
 diff --git a/src/engine/core/french_text.h b/src/engine/core/french_text.h
-index 4086452..12658a9 100644
+index 5e53296..5cfa629 100644
 --- a/src/engine/core/french_text.h
 +++ b/src/engine/core/french_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ukrainien"},
      {"op_sub_czech","Tchèque"},
      {"op_sub_polish","Polonais"},
@@ -103,22 +115,22 @@ index 4086452..12658a9 100644
      {"pc_note_loop_browser_entry","Démarrez n'importe quelle boucle sans remplacer votre sauvegarde."},
      {"pc_loop_choose","Choisissez une boucle"},
 diff --git a/src/engine/core/german_text.h b/src/engine/core/german_text.h
-index 3d5f3e5..3e8843f 100644
+index ec40fbb..24fa515 100644
 --- a/src/engine/core/german_text.h
 +++ b/src/engine/core/german_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ukrainisch"},
      {"op_sub_czech","Tschechisch"},
      {"op_sub_polish","Polnisch"},
 +    {"op_sub_romanian","Rumänisch"},
      {"pc_loop_browser","Schleifenauswahl"},
-     {"pc_note_loop_browser_entry","Beliebige Schleife starten, ohne Ihren Spielstand zu ersetzen."},
+     {"pc_note_loop_browser_entry","Beliebige Schleife starten, ohne deinen Spielstand zu ersetzen."},
      {"pc_loop_choose","Schleife wählen"},
 diff --git a/src/engine/core/italian_text.h b/src/engine/core/italian_text.h
-index 233934a..5700418 100644
+index dad0301..8a50426 100644
 --- a/src/engine/core/italian_text.h
 +++ b/src/engine/core/italian_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ucraino"},
      {"op_sub_czech","Ceco"},
      {"op_sub_polish","Polacco"},
@@ -127,10 +139,10 @@ index 233934a..5700418 100644
      {"pc_note_loop_browser_entry","Avvia qualsiasi ciclo senza sostituire il tuo salvataggio."},
      {"pc_loop_choose","Scegli un ciclo"},
 diff --git a/src/engine/core/japanese_text.h b/src/engine/core/japanese_text.h
-index a988281..1e9f565 100644
+index 3ef2b38..c051aad 100644
 --- a/src/engine/core/japanese_text.h
 +++ b/src/engine/core/japanese_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","ウクライナ語"},
      {"op_sub_czech","チェコ語"},
      {"op_sub_polish","ポーランド語"},
@@ -172,10 +184,10 @@ index 99d68e4..6e62ecd 100644
  }
  }
 diff --git a/src/engine/core/polish_text.h b/src/engine/core/polish_text.h
-index d03b00d..61b8504 100644
+index ff830d1..38ebc99 100644
 --- a/src/engine/core/polish_text.h
 +++ b/src/engine/core/polish_text.h
-@@ -140,6 +140,7 @@ inline constexpr Text kMenu[] = {
+@@ -144,6 +144,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ukraiński"},
      {"op_sub_czech","Czeski"},
      {"op_sub_polish","Polski"},
@@ -184,10 +196,10 @@ index d03b00d..61b8504 100644
      {"op_camera_y_axis","Oś pionowa"},
      {"op_camera_x_axis","Oś pozioma"},
 diff --git a/src/engine/core/portuguese_text.h b/src/engine/core/portuguese_text.h
-index 3012521..576a8de 100644
+index 63eed3b..d8575e9 100644
 --- a/src/engine/core/portuguese_text.h
 +++ b/src/engine/core/portuguese_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ucraniano"},
      {"op_sub_czech","Checo"},
      {"op_sub_polish","Polonês"},
@@ -196,10 +208,10 @@ index 3012521..576a8de 100644
      {"pc_note_loop_browser_entry","Comece qualquer loop sem substituir seu arquivo salvo."},
      {"pc_loop_choose","Escolha um loop"},
 diff --git a/src/engine/core/russian_text.h b/src/engine/core/russian_text.h
-index a46e3e9..10a4bf3 100644
+index 6207ef2..f62a089 100644
 --- a/src/engine/core/russian_text.h
 +++ b/src/engine/core/russian_text.h
-@@ -128,6 +128,7 @@ inline constexpr Text kMenu[] = {
+@@ -132,6 +132,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Украинский"},
      {"op_sub_czech","Чешский"},
      {"op_sub_polish","Польский"},
@@ -208,10 +220,10 @@ index a46e3e9..10a4bf3 100644
      {"op_camera_y_axis","По вертикали"},
      {"op_camera_x_axis","По горизонтали"},
 diff --git a/src/engine/core/spanish_text.h b/src/engine/core/spanish_text.h
-index 8ac3848..8a50c31 100644
+index 6a7b6bd..b67d1e4 100644
 --- a/src/engine/core/spanish_text.h
 +++ b/src/engine/core/spanish_text.h
-@@ -113,6 +113,7 @@ inline constexpr Text kMenu[] = {
+@@ -117,6 +117,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Ucraniano"},
      {"op_sub_czech","Checo"},
      {"op_sub_polish","Polaco"},
@@ -220,23 +232,23 @@ index 8ac3848..8a50c31 100644
      {"pc_note_loop_browser_entry","Inicia cualquier bucle sin reemplazar tu partida guardada."},
      {"pc_loop_choose","Elige un bucle"},
 diff --git a/src/engine/core/turkish_text.h b/src/engine/core/turkish_text.h
-index 37dc004..269bdc6 100644
+index 9a47536..ac76a9d 100644
 --- a/src/engine/core/turkish_text.h
 +++ b/src/engine/core/turkish_text.h
-@@ -108,7 +108,7 @@ inline constexpr Text kMenu[] = {
+@@ -112,7 +112,7 @@ inline constexpr Text kMenu[] = {
      {"pc_archive_model_hint","{kb}{walk}{/kb}{pad}sol analog{/pad}: yaklaş veya uzaklaş. {kb}{look}{/kb}{pad}sağ analog{/pad}: bak. {kb}{rise}{sink}{/kb}{pad}tetikler{/pad}: yüksel/alçal. {kb}{fast}{/kb}{pad}L3{/pad}: hızlan. {back}: geri."},
      {"pc_ending_skip_hold","Atlamak için {pause} tuşunu basılı tut"},
-     {"pc_note_resolution_fullscreen","Çerçevesiz mod seçilen boyutu kullanır; özel tam ekran desteklenen ekran boyutunu kullanır."},
+     {"pc_note_resolution_fullscreen","Kenarlıksız seçilen boyutu kullanır; tam ekran, ekranın desteklediği bir boyutu kullanır."},
 -    {"op_sub_turkish","Türkçe"},{"op_sub_chinese","Çince (basitleştirilmiş)"},{"op_sub_arabic","Arapça"},{"op_sub_russian","Rusça"},{"op_sub_ukrainian","Ukraynaca"},{"op_sub_czech","Çekçe"},{"op_sub_polish","Lehçe"},
 +    {"op_sub_turkish","Türkçe"},{"op_sub_chinese","Çince (basitleştirilmiş)"},{"op_sub_arabic","Arapça"},{"op_sub_russian","Rusça"},{"op_sub_ukrainian","Ukraynaca"},{"op_sub_czech","Çekçe"},{"op_sub_polish","Lehçe"},{"op_sub_romanian","Rumence"},
      {"op_options","SEÇENEKLER"},{"op_back","Geri"},{"op_brightness_setting","Parlaklık"},
-     {"op_britness_tip","Yalnızca soldaki resim görünene kadar parlaklığı ayarlayın."},
+     {"op_britness_tip","Yalnızca soldaki resim görünene kadar parlaklığı ayarla."},
      {"op_subtitles_setting","Altyazılar"},{"op_sub_none","Kapalı"},{"op_sub_english","İngilizce"},
 diff --git a/src/engine/core/ukrainian_text.h b/src/engine/core/ukrainian_text.h
-index 358890c..a72965f 100644
+index a1b172f..ab614ad 100644
 --- a/src/engine/core/ukrainian_text.h
 +++ b/src/engine/core/ukrainian_text.h
-@@ -128,6 +128,7 @@ inline constexpr Text kMenu[] = {
+@@ -132,6 +132,7 @@ inline constexpr Text kMenu[] = {
      {"op_sub_ukrainian","Українська"},
      {"op_sub_czech","Чеська"},
      {"op_sub_polish","Польська"},
@@ -442,7 +454,7 @@ index 0000000..df63be4
 +)PT_RO";
 +}
 diff --git a/src/game/save_data.cpp b/src/game/save_data.cpp
-index acf18c6..f690389 100644
+index b98fad0..893eacd 100644
 --- a/src/game/save_data.cpp
 +++ b/src/game/save_data.cpp
 @@ -80,6 +80,9 @@ GameOptions DefaultOptionsForLocale(std::string_view locale) {
@@ -456,10 +468,10 @@ index acf18c6..f690389 100644
      return options;
  }
 diff --git a/src/game/ui/options_menu.cpp b/src/game/ui/options_menu.cpp
-index 9275651..f30c5d6 100644
+index f230d42..91df5b6 100644
 --- a/src/game/ui/options_menu.cpp
 +++ b/src/game/ui/options_menu.cpp
-@@ -70,9 +70,9 @@ constexpr int kFirstSubtitleSelector = 4;
+@@ -72,9 +72,9 @@ constexpr int kFirstSubtitleSelector = 4;
  constexpr int kLastSubtitleSelector = kFirstSubtitleSelector + UiAssets::kLanguageCount;
  constexpr const char* kLanguageKeys[] = {"op_sub_none", "op_sub_english", "op_sub_french", "op_sub_german",
      "op_sub_spanish", "op_sub_japanese", "op_sub_itlian", "op_sub_portuguese", "op_sub_turkish",
@@ -471,7 +483,7 @@ index 9275651..f30c5d6 100644
  static_assert(std::size(kLanguageKeys) == UiAssets::kLanguageCount + 1);
  static_assert(std::size(kNativeLanguageNames) == std::size(kLanguageKeys));
  
-@@ -152,8 +152,10 @@ bool OptionsMenu::Init(UiAssets& assets) {
+@@ -224,8 +224,10 @@ bool OptionsMenu::Init(UiAssets& assets) {
      const ui::UifNode label_template = *derived_->FindById(121);
      for (int i = 0; i <= UiAssets::kLanguageCount; ++i) {
          ui::UifNode row = row_template;
@@ -510,8 +522,22 @@ index eb29db8..0f6df27 100644
  
      void Init(Vfs& vfs) { vfs_ = &vfs; }
      void SetLanguage(int language);
+diff --git a/src/game/ui/ui_assets.cpp b/src/game/ui/ui_assets.cpp
+index e75cc16..1d98ea5 100644
+--- a/src/game/ui/ui_assets.cpp
++++ b/src/game/ui/ui_assets.cpp
+@@ -361,7 +361,8 @@ UiFont* UiAssets::HandFont(int language, std::string_view characters) {
+     std::unique_ptr<UiFont>& slot = hand_fonts_[static_cast<size_t>(language)];
+     if (slot) return slot->ready ? slot.get() : nullptr;
+     slot = std::make_unique<UiFont>();
+-    const char* family = language == kJapanese ? "Yomogi" : language == 8 ? "Long Cang" : language == 9 ? "Aref Ruqaa" : "Marck Script";
++    // Romanian takes Yomogi: Marck Script has no comma-below t (U+021B), which Romanian needs
++    const char* family = language == kJapanese || language == 14 ? "Yomogi" : language == 8 ? "Long Cang" : language == 9 ? "Aref Ruqaa" : "Marck Script";
+     auto data = vfs_->ReadFile(kFontFiles[2]);
+     std::string error;
+     if (!data || !slot->font.Parse(*data, &error) || !slot->font.LoadUnicodeFont(family, characters, language == 9, &error)) {
 diff --git a/src/game/ui/ui_assets.h b/src/game/ui/ui_assets.h
-index 8c890c7..ee2dbbf 100644
+index 7559f30..3c60c00 100644
 --- a/src/game/ui/ui_assets.h
 +++ b/src/game/ui/ui_assets.h
 @@ -60,8 +60,8 @@ struct UiFont {
@@ -525,6 +551,28 @@ index 8c890c7..ee2dbbf 100644
  
      UiAssets() = default;
      UiAssets(const UiAssets&) = delete;
+diff --git a/tests/archive_unlock_test.cpp b/tests/archive_unlock_test.cpp
+index 80f8ab0..1114944 100644
+--- a/tests/archive_unlock_test.cpp
++++ b/tests/archive_unlock_test.cpp
+@@ -144,7 +144,7 @@ int main() {
+     std::sort(museum_keys.begin(), museum_keys.end());
+     museum_keys.erase(std::unique(museum_keys.begin(), museum_keys.end()), museum_keys.end());
+     for (const std::string& key : museum_keys) {
+-        for (int language = 1; language < 14; ++language) {
++        for (int language = 1; language < 15; ++language) {
+             const std::string_view text = pt::game::PcText(key, language);
+             const bool numbered = pt::game::PcText(key, 0).find("{1}") != std::string_view::npos;
+             const bool same_ok = key == "pc_archive_radio_204863" || key == "pc_archive_man" || key == "pc_archive_bonus";
+@@ -240,7 +240,7 @@ int main() {
+                             "pc_archive_music_ending", "pc_archive_music_unused", "pc_archive_lisa_bathroom_walk", "pc_archive_lisa_backwards",
+                             "pc_archive_lisa_catch", "pc_note_archive_free", "pc_archive_free_hint"}) {
+         Check(pt::game::PcText(key, 0) != key, std::string(key) + " has its English text");
+-        for (int language = 1; language < 14; ++language) {
++        for (int language = 1; language < 15; ++language) {
+             const std::string_view text = pt::game::PcText(key, language);
+             Check(text != key && text != pt::game::PcText(key, 0), std::string(key) + " is translated in language " + std::to_string(language));
+         }
 diff --git a/tests/language_default_test.cpp b/tests/language_default_test.cpp
 index 4319edb..b7395bf 100644
 --- a/tests/language_default_test.cpp
@@ -591,3 +639,51 @@ index c9da47b..fe0f705 100644
    pt::audio::SubtitleTable translated;
    if(!translated.Load(vfs,codes[lang-7],{},&error)){printf("FAIL: %s\n",error.c_str());++failures;continue;}
    pt::ui::FfntFont font;auto family=lang==8?"Noto Sans SC":lang==9?"Noto Kufi Arabic":"Noto Sans";
+diff --git a/tests/pc_prompt_note_test.cpp b/tests/pc_prompt_note_test.cpp
+index a28a6ea..900b7ea 100644
+--- a/tests/pc_prompt_note_test.cpp
++++ b/tests/pc_prompt_note_test.cpp
+@@ -7,7 +7,7 @@
+ 
+ int main() {
+     int failed = 0;
+-    for (int language = 0; language < 14; ++language) {
++    for (int language = 0; language < 15; ++language) {
+         const std::string playing = pt::game::PcNoteText("pc_note_archive_playing", language);
+         const bool ok = playing.find("{accept}") != std::string::npos;
+         std::printf("%s playing prompt language %d\n", ok ? "PASS" : "FAIL", language);
+diff --git a/tests/prompt_hint_test.cpp b/tests/prompt_hint_test.cpp
+index 7a841c6..af7ecae 100644
+--- a/tests/prompt_hint_test.cpp
++++ b/tests/prompt_hint_test.cpp
+@@ -43,7 +43,7 @@ int main() {
+                                      "pc_note_photo_speed"};
+     const std::string_view devices[] = {"Esc /", "Échap /", "Enter /", "Entrée /", "Invio /", "Tab /", "L1 /", "/ L1", "/ R1", "Cross", "Circle", "Square",
+                                         "Triangle", "D-pad", "Options / Start", "Esc /"};
+-    for (int language = 0; language < 14; ++language) {
++    for (int language = 0; language < 15; ++language) {
+         for (const std::string_view key : keys) {
+             const std::string text(pt::game::PcText(key, language));
+             Check(HasPromptTokens(text), "the hint has a button token", language, key);
+@@ -67,7 +67,7 @@ int main() {
+     Check(ExpandPromptHint("{picks}", true).pictures.size() == 3 && ExpandPromptHint("{picks}", false).pictures.size() == 2, "the radio's offers: three keys, the D-pad");
+     const std::string_view night[] = {"pc_note_survival", "pc_survival_pickup_pipe", "pc_survival_hint_shove", "pc_survival_pickup_flare"};
+     const std::string_view named[] = {"R1", "L1", "R2", "L2", "L3", "Tab", "Shift", " V ", " G ", " E ", " Q", "1, 2, 3", "(View)"};
+-    for (int language = 0; language < 14; ++language) {
++    for (int language = 0; language < 15; ++language) {
+         for (const std::string_view key : night) {
+             const std::string text(pt::game::PcText(key, language));
+             Check(HasPromptTokens(text), "the night's line has a button token", language, key);
+diff --git a/tests/sound_captions_test.cpp b/tests/sound_captions_test.cpp
+index 041a332..2668ba5 100644
+--- a/tests/sound_captions_test.cpp
++++ b/tests/sound_captions_test.cpp
+@@ -45,7 +45,7 @@ int main() {
+     int missing = 0;
+     for (const std::string& key : keys) {
+         english &= pt::game::PcText(key, 0) != key;
+-        for (int language = 1; language <= 13; ++language) {
++        for (int language = 1; language <= 14; ++language) {
+             if (pt::localized::Menu(key, language).empty()) {
+                 std::printf("missing %s in language %d\n", key.c_str(), language);
+                 ++missing;

@@ -1,7 +1,8 @@
 P.T. PC Port {{VERSION}} - Traducere în limba română
 ====================================================
 
-Această arhivă conține DOAR traducerea în română (fișierul pt.exe), nu jocul.
+Această arhivă conține DOAR traducerea în română (fișierul pt.exe), nu jocul,
+plus fișierele de licență (LICENSE, ADDITIONAL-TERMS.md, NOTICE).
 
 ÎNAINTE DE TOATE
 ----------------
@@ -37,6 +38,13 @@ BINE DE ȘTIUT
 
 SHA-256 pt.exe: {{SHA256}}
 
-P.T. PC Port: LoreanXavier - https://github.com/LoreanXavier/pt-pc
+LICENȚĂ
+-------
+GNU GPL v3.0 sau mai nouă, cu condițiile din ADDITIONAL-TERMS.md (vezi LICENSE).
+Acest pt.exe este o versiune modificată a P.T. PC Port: adaugă limba română.
+Codul sursă: https://github.com/LoreanXavier/pt-pc/tree/v{{VERSION}}
+plus modificările din https://github.com/VonMitza/pt-pc-romanian/tree/main/traducere
+
+Built on Hallway Engine by LoreanXavier - https://github.com/LoreanXavier/pt-pc
 Traducere: VonMitza - https://github.com/VonMitza/pt-pc-romanian
 P.T. este proprietatea Konami Digital Entertainment și Kojima Productions.

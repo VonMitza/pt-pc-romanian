@@ -17,6 +17,8 @@ Traducere completă în română pentru **[P.T. PC Port](https://github.com/Lore
 - **O cafea cu Lisa**: întâlnirea cu Lisa din Muzeu, cu toate replicile și finalurile ei
 - **Accesibilitate**: descrierile sonore („[Un bebeluș râde]”, „[Telefonul sună]”), giroscopul, câmpul vizual
 - **DLSS 5, path tracing, generarea de cadre** și toate deblocările lor, actualizarea automată și prima pornire a jocului
+- **Supraviețuiește nopții** (modul Survival): armele, valurile, sarcinile, prevestirile, bonusurile de la radio, Armurăria cu skin-uri, cătarea și noaptea zilei. Notițele scrise de mână din acest mod folosesc un font care are și „ț”
+- **HDR**: calibrarea pas cu pas, corecția de culoare și previzualizarea peste joc
 - Mesajele de eroare, explicațiile fiecărei setări și genericul portului
 
 Vocile rămân cele originale, în engleză, ca în toate celelalte traduceri ale portului. Cuvântul pe care îl asculți la microfon rămâne „Jack”.
@@ -32,7 +34,7 @@ Urmează instrucțiunile de acolo. Ai nevoie de copia ta de P.T. de pe PS4 (fold
 
 **2. Descarcă traducerea**
 
-Descarcă de mai jos, din *Assets*, fișierul **`{{ZIP}}`**. Conține `pt.exe` (cu tot cu textele pentru „O cafea cu Lisa”) și `CITESTE-MA.txt`.
+Descarcă de mai jos, din *Assets*, fișierul **`{{ZIP}}`**. Conține `pt.exe` (cu tot cu textele pentru „O cafea cu Lisa”), `CITESTE-MA.txt` și fișierele de licență.
 
 **3. Pune traducerea peste joc**
 
@@ -60,7 +62,13 @@ Salvările și setările tale (folderul `data`) rămân neatinse.
 - SHA-256 pentru `pt.exe`: `{{SHA256}}`
 - Textele traducerii: [`traducere/romanian_text.h`](https://github.com/VonMitza/pt-pc-romanian/blob/main/traducere/romanian_text.h) și [`traducere/ron.txt`](https://github.com/VonMitza/pt-pc-romanian/blob/main/traducere/ron.txt) („O cafea cu Lisa”).
 
+## Licență
+
+P.T. PC Port și Hallway Engine sunt sub licența GNU GPL v3.0 sau mai nouă, cu [condițiile suplimentare](https://github.com/LoreanXavier/pt-pc/blob/v{{VERSION}}/ADDITIONAL-TERMS.md) ale autorului. Acest `pt.exe` este o **versiune modificată** (adaugă limba română), nu versiunea oficială. Arhiva conține `LICENSE`, `ADDITIONAL-TERMS.md` și `NOTICE`. Codul sursă complet: [codul oficial `v{{VERSION}}`](https://github.com/LoreanXavier/pt-pc/tree/v{{VERSION}}) plus modificările din [`traducere`](https://github.com/VonMitza/pt-pc-romanian/tree/main/traducere).
+
 ## Mulțumiri
+
+**Built on Hallway Engine by LoreanXavier**: https://github.com/LoreanXavier/pt-pc
 
 **LoreanXavier**, pentru portul P.T. pe PC. Dacă îți place jocul pe PC, susține-l: [patreon.com/loreanxavier](https://www.patreon.com/loreanxavier).
 
